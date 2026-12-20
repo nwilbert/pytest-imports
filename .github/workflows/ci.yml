@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
+        with:
+          version-file: .tool-versions
+          require-checksums: true
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s lint
       - run: uv run --no-sync nox -s mypy
@@ -28,6 +31,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
+        with:
+          version-file: .tool-versions
+          require-checksums: true
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s test
       - run: uv run --no-sync nox -s coverage
@@ -39,5 +45,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
+        with:
+          version-file: .tool-versions
+          require-checksums: true
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s audit

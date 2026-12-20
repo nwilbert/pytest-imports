@@ -1,0 +1,4 @@
+# CI's uv. setup-uv installs this version and checks it against the checksum it
+# bundles: move it only to a uv in the pinned setup-uv's known checksums, at
+# least 7 days old.
+uv 0.13.12
