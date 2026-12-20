@@ -18,30 +18,21 @@ nox.options.sessions = [
 ]
 
 
-_SYNC_FLAGS = ('--locked', '--active')
-
-
 def _sync(session: nox.Session, *groups: str, include_project: bool = False) -> None:
     if include_project:
         group_args = [arg for group in groups for arg in ('--group', group)]
-        session.run(
-            'uv',
-            'sync',
-            '--no-default-groups',
-            *group_args,
-            *_SYNC_FLAGS,
-            external=True,
-        )
+        _uv_sync(session, '--no-default-groups', *group_args)
     else:
         group_args = [arg for group in groups for arg in ('--only-group', group)]
-        session.run(
-            'uv',
-            'sync',
-            *group_args,
-            *_SYNC_FLAGS,
-            '--no-install-project',
-            external=True,
-        )
+        _uv_sync(session, *group_args, '--no-install-project')
+
+
+def _uv_sync(session: nox.Session, *args: str) -> None:
+    # Only the uv backend points `uv sync` at the session venv: under any other,
+    # it would sync, and strip down, the repo's `.venv`.
+    if session.venv_backend != 'uv':
+        session.error(f'needs the uv venv backend, not {session.venv_backend!r}')
+    session.run('uv', 'sync', '--locked', *args)
 
 
 @nox.session(name='format')
@@ -91,7 +82,7 @@ PYTEST_PYTHON_MATRIX = [
 )
 def pytest_compat(session: nox.Session, pytest_version: str) -> None:
     _sync(session, 'test', include_project=True)
-    session.run('uv', 'pip', 'install', f'pytest~={pytest_version}.0', external=True)
+    session.run('uv', 'pip', 'install', f'pytest~={pytest_version}.0')
     session.run('pytest', 'test/integration')
 
 
@@ -119,13 +110,7 @@ def coverage(session: nox.Session) -> None:
 @nox.session
 def audit(session: nox.Session) -> None:
     # Not _sync: pip-audit needs every declared group plus the project.
-    session.run(
-        'uv',
-        'sync',
-        '--all-groups',
-        *_SYNC_FLAGS,
-        external=True,
-    )
+    _uv_sync(session, '--all-groups')
     session.run('pip-audit', '--local')
 
 
