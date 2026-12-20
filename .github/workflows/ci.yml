@@ -13,31 +13,31 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install nox
-      - run: nox -s lint
-      - run: nox -s mypy
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s lint
+      - run: uv run --no-sync nox -s mypy
 
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install nox
-      - run: nox -s test
-      - run: nox -s coverage
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s test
+      - run: uv run --no-sync nox -s coverage
 
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install nox
-      - run: nox -s audit
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s audit
