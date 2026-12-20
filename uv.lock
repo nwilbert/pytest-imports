@@ -997,7 +997,7 @@ coverage = [
 ]
 dev = [
     { name = "nox" },
-    { name = "pytest" },
+    { name = "pytest-mock" },
 ]
 lint = [
     { name = "ruff" },
@@ -1024,7 +1024,7 @@ coverage = [
 ]
 dev = [
     { name = "nox", specifier = ">=2026.2.9" },
-    { name = "pytest", specifier = ">=7.2.2" },
+    { name = "pytest-mock", specifier = ">=3.15.1" },
 ]
 lint = [{ name = "ruff", specifier = ">=0.15.8" }]
 nox = [{ name = "nox", specifier = ">=2026.2.9" }]
