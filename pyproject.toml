@@ -30,7 +30,12 @@ typecheck = ["mypy>=1.20.0", {include-group = "nox"}]
 test = ["pytest-mock>=3.15.1"]
 coverage = [{include-group = "test"}, "coverage>=7.13.5"]
 audit = ["pip-audit>=2.10.0"]
-dev = [{include-group = "nox"}, {include-group = "test"}]
+# `[build-system]`'s requirement, locked so the project builds with hash-checked
+# pins: every sync that installs pytest-imports includes it, since
+# `no-build-isolation-package` builds with it, and hatchling's editable build
+# needs `editables`.
+build-backend = ["hatchling", "editables"]
+dev = [{include-group = "build-backend"}, {include-group = "nox"}, {include-group = "test"}]
 
 [build-system]
 requires = ["hatchling"]
@@ -41,6 +46,11 @@ packages = ["src/pytest_imports"]
 
 [tool.uv]
 exclude-newer = "7d"
+# An isolated build would install its backend from the index, unhashed: this one
+# builds with the locked `build-backend` group instead. A new dependency that
+# only ships an sdist needs adding here, with its backend in a locked group:
+# uv's `require-build-hashes` does not yet catch an isolated build.
+no-build-isolation-package = ["pytest-imports"]
 # To pull a security fix in before the cooldown expires, add an
 # `exclude-newer-package` override — as an explicit UTC instant
 # ("2026-06-20T00:00:00Z"), never a bare date. uv reads a bare date as the end

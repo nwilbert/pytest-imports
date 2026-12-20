@@ -20,6 +20,8 @@ nox.options.sessions = [
 
 def _sync(session: nox.Session, *groups: str, include_project: bool = False) -> None:
     if include_project:
+        # The project builds without isolation, with this group's hatchling.
+        groups = ('build-backend', *groups)
         group_args = [arg for group in groups for arg in ('--group', group)]
         _uv_sync(session, '--no-default-groups', *group_args)
     else:
