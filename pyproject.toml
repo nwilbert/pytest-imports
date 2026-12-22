@@ -46,6 +46,9 @@ source-include = ["test/**", "noxfile.py", "uv.lock", "README.md"]
 
 [tool.uv]
 exclude-newer = "7d"
+# A dependency without a wheel would build with a backend from the index, unhashed,
+# so locking one fails. The project itself still builds.
+no-build = true
 # To pull a security fix in before the cooldown expires, add an
 # `exclude-newer-package` override — as an explicit UTC instant
 # ("2026-06-20T00:00:00Z"), never a bare date. uv reads a bare date as the end
